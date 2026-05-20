@@ -1,0 +1,45 @@
+@model TodoMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<div class="container container-sm">
+    <h1>Editar producto</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation-summary">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form method="post" action="/Productos/Editar">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="form-group">
+            <label for="Nombre">Nombre del producto</label>
+            <input type="text" id="Nombre" name="Nombre" value="@(Model?.Nombre ?? string.Empty)" autofocus required minlength="3" pattern=".{3,}" />
+        </div>
+
+        <div class="form-group">
+            <label for="Categoria">Categoría</label>
+            <input type="text" id="Categoria" name="Categoria" value="@(Model?.Categoria ?? string.Empty)" required minlength="2" pattern=".{2,}" />
+        </div>
+
+        <div class="form-group">
+            <label for="Cantidad">Cantidad</label>
+            <input type="number" id="Cantidad" name="Cantidad" min="1" value="@(Model?.Cantidad ?? 1)" required />
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a href="/Productos" class="btn">Cancelar</a>
+        </div>
+    </form>
+</div>
